@@ -25,5 +25,15 @@ Tür: klasik gazete dağıtma (paper route) oyunu. Popeye bisikletle izometrik (
 ## Reklam
 Bölüm sonu geçiş reklamı (en az 100 sn arayla), oyun bitince devam için ödüllü reklam (hazır değilse ödüllü geçiş). Tarayıcıda reklam yok, devam ücretsiz.
 
+## AdMob (ana yayıncı hesabı pub-7983529419004158)
+| Birim | Kimlik |
+|---|---|
+| Uygulama (Android) | ca-app-pub-7983529419004158~7413830703 |
+| Geçiş | ca-app-pub-7983529419004158/2979440878 |
+| Ödüllü (1 Life) | ca-app-pub-7983529419004158/7894368973 |
+| Ödüllü geçiş (1 Life) | ca-app-pub-7983529419004158/1854061462 |
+AdMob'da uygulama "mağazada değil" olarak açıldı; Play'e çıkınca mağaza bağlanmalı ve app-ads.txt doğrulanmalı.
+
 ## Sürüm geçmişi
+- v0.02 (2026-12-26): gerçek AdMob kimlikleri.
 - v0.01 (2026-12-26): ilk sürüm. Görseller Popeye Cube'dan (ChatGPT sayfaları), sokak / evler / bisiklet / kapak kodla. Sesler Popeye Climb ile aynı (CC0) + kodla üretilen atış, cam, zil, su sesleri.
