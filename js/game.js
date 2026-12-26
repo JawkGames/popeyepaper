@@ -11,7 +11,7 @@ import {
 
 const L = G.lot;
 // Ekrandaki boylar (px)
-const SIZE = { ride: 74, fall: 104, win: 108, pirate: 94, gull: 58, barrel: 46, ball: 36, spinach: 40, coin: 32, buoy: 44 };
+const SIZE = { ride: 112, fall: 110, win: 112, pirate: 94, gull: 58, barrel: 46, ball: 36, spinach: 40, coin: 32, buoy: 44 };
 const SOLID = { mailbox: 10, hydrant: 12, lamp: 8, crate: 20, tree: 12, bush: 16, manhole: 16, pirate: 18, crab: 14, barrel: 18, ball: 15, gull: 16 };
 const SMASH = new Set(['hydrant', 'crate', 'pirate', 'crab', 'barrel', 'ball', 'gull', 'bush']);
 const HIT = new Set(['pirate', 'gull', 'crab', 'target']); // gazeteyle vurulabilenler
@@ -107,8 +107,8 @@ export class GameScene extends Phaser.Scene {
 
   layout() {
     const w = this.scale.width;
-    this.cx = w * 0.42;
-    this.cy = 452;
+    this.cx = w * 0.45;
+    this.cy = 440;
     this.sea.setSize(w, 720);
     this.tint.setSize(w, 720);
   }
@@ -159,6 +159,7 @@ export class GameScene extends Phaser.Scene {
     for (const kind of ['house', 'park', 'pier']) this.tex(`g${tn}${kind}`, () => lotGround(th, kind, tn));
     this.tex('bush' + tn, () => bushTex(th));
     this.tex('tree' + tn, () => treeTex(th));
+    this.backInt = Number(backColor(th).match(/\d+/g).reduce((a, n) => a * 256 + Number(n), 0));
     const tc = th.tint ? th.tint.match(/[\d.]+/g).map(Number) : null;
     if (tc) this.tint.setFillStyle(Phaser.Display.Color.GetColor(tc[0], tc[1], tc[2]), tc[3]);
     else this.tint.setFillStyle(0xffffff, 0);
@@ -354,7 +355,7 @@ export class GameScene extends Phaser.Scene {
     });
     p.v = Math.max(G.minV, Math.min(this.onPier ? 150 : G.maxV, p.v));
     this.cu = p.u + 110;
-    this.cv = -40;
+    this.cv = 10;
     this.hero.setFrame(F.hero.ride).setScale(SIZE.ride / UNIT).setRotation(-0.1).setAlpha(1);
     this.bike.setRotation(0).setAlpha(1);
   }
@@ -917,7 +918,7 @@ export class GameScene extends Phaser.Scene {
     // ev arkası çim (iskele öncesi)
     const g = this.backG;
     g.clear();
-    g.fillStyle(Phaser.Display.Color.HexStringToColor(backColor(this.theme)).color, 1);
+    g.fillStyle(this.backInt, 1);
     const ua = this.lots[0].u - 2000,
       ub = this.pierU - L * 0.0;
     g.fillPoints(
@@ -1035,7 +1036,7 @@ export class GameScene extends Phaser.Scene {
     this.hero
       .setFrame(F.hero.ride)
       .setScale(SIZE.ride / UNIT)
-      .setPosition(x - 4 * K, y - 4 * -S - 24 - bob)
+      .setPosition(x - 6 * K, y + 6 * S - 22 - bob)
       .setRotation(lean)
       .setDepth(d + 0.002)
       .setAlpha(blink ? 0.35 : 1);

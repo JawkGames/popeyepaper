@@ -362,7 +362,7 @@ export function houseTex(colorNo, sub, variant = 0) {
   }
   g.restore();
   // alın kenar tahtası
-  poly(g, [p(-12, -14, HH - 6), p(-12, rv, rz), p(-12, HD + 14, HH - 6)], null, c.trim, 5);
+  poly(g, [p(-12, -14, HH - 6), p(-12, rv, rz), p(-12, HD + 14, HH - 6)], null, shade(c.roof, -0.3), 4);
   // baca
   const cu = variant % 2 ? HW * 0.22 : HW * 0.74;
   box(g, p, cu, cu + 22, rv - 26, rv - 6, rz - 30, rz + 26, '#a5503c', line);
@@ -899,7 +899,7 @@ export function drawCover(width, height, images) {
   g.ellipse(px, py, 80 * bs * 0.6, 30 * bs * 0.6, -0.46, 0, Math.PI * 2);
   g.fill();
   g.drawImage(bike, px - bike.ax, py - bike.ay);
-  putFrame(g, images.hero, F.hero.ride, px - 4 * bs, py - 24 * bs, 74 * bs, { rot: -0.12 });
+  putFrame(g, images.hero, F.hero.ride, px - 6 * K * bs, py + 6 * S * bs - 22 * bs, 112 * bs, { rot: -0.1 });
   // uçan gazeteler
   const pt = paperTex();
   for (const [dx, dy, r, sz] of [
