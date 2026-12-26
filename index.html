@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2b78b8">
+<title>Popeye Paper</title>
+<meta name="claude:search" content="Popeye Paper is an arcade newspaper delivery game in the style of classic paper route games. A cartoon sailor rides a bicycle down a diagonal harbor street, throwing rolled newspapers into the mailboxes and doorsteps of subscriber houses while dodging pirates, crabs, rolling barrels, cannonballs, open manholes and diving seagulls. Breaking a subscriber's window or missing a delivery loses the subscriber. Grab spinach for super strength and finish each street with a pier bonus run. Touch d-pad and throw button, or keyboard.">
+<link rel="icon" href="./assets/icon.png">
+<link rel="preload" href="./assets/Lilita.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./css/game.css?v=0.01">
+</head>
+<body>
+<main id="screen">
+ <div id="board"></div>
+ <div id="loading">
+  <canvas id="cover"></canvas>
+  <canvas id="tint"></canvas>
+ </div>
+ <section id="match" hidden>
+  <div id="hudL">
+   <div><label data-word="score"></label><strong id="score">0</strong></div>
+   <div id="lives"><canvas id="head" width="92" height="92"></canvas><span id="livesN">3</span></div>
+  </div>
+  <div id="hudC">
+   <label><span data-word="stage"></span> <b id="stage">1</b></label>
+   <div id="meter">
+    <canvas id="paperI" width="64" height="64"></canvas><span id="papersN">10</span>
+    <canvas id="houseI" width="64" height="64"></canvas><span id="subsN">7</span>
+   </div>
+   <div id="bar"><i id="fill"></i></div>
+  </div>
+  <div id="pad">
+   <button class="dir" id="bUp" aria-label="To the houses"><svg viewBox="0 0 50 50"><path d="M25 4L46 28H33V46H17V28H4Z" fill="#fff6d8" stroke="#0a1835" stroke-width="3" stroke-linejoin="round"/></svg></button>
+   <button class="dir" id="bFw" aria-label="Faster"><svg viewBox="0 0 50 50"><path d="M25 4L46 28H33V46H17V28H4Z" fill="#b8f58a" stroke="#0a1835" stroke-width="3" stroke-linejoin="round"/></svg></button>
+   <button class="dir" id="bDn" aria-label="To the road"><svg viewBox="0 0 50 50"><path d="M25 4L46 28H33V46H17V28H4Z" fill="#fff6d8" stroke="#0a1835" stroke-width="3" stroke-linejoin="round"/></svg></button>
+   <button class="dir" id="bBk" aria-label="Slower"><svg viewBox="0 0 50 50"><path d="M25 4L46 28H33V46H17V28H4Z" fill="#ffb38a" stroke="#0a1835" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  </div>
+  <button class="dir" id="bTh" aria-label="Throw"><canvas id="throwI" width="128" height="128"></canvas></button>
+ </section>
+ <section id="home" hidden>
+  <div id="actions">
+   <div id="best"></div>
+   <button id="play" class="primary" data-word="play"></button>
+   <button id="language"></button>
+  </div>
+ </section>
+ <div id="tools" hidden>
+  <button id="pause" aria-label="Pause">Ⅱ</button>
+  <button id="sound" aria-label="Sound"></button>
+  <button id="full" aria-label="Fullscreen"><svg viewBox="0 0 50 50"><path d="M6 19V7H18 M32 7H44V19 M44 31V43H32 M18 43H6V31" fill="none" stroke="currentColor" stroke-width="6"/></svg></button>
+ </div>
+ <div id="shade" hidden><article id="panel"></article></div>
+ <small id="version"></small>
+</main>
+<script src="./lib/phaser.min.js"></script>
+<script type="module" src="./js/main.js?v=0.01"></script>
+</body></html>
