@@ -46,7 +46,7 @@ export const G = {
 };
 
 export const C = {
-  surum: '0.03',
+  surum: '0.04',
   lives: 3,
   papers: 10, // bölüm başında gazete
   maxPapers: 20,

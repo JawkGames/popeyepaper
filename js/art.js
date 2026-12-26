@@ -95,13 +95,23 @@ export async function loadSheets(onProgress) {
       (n) =>
         new Promise((res) => {
           const img = new Image();
-          img.onload = img.onerror = () => {
+          const url = './assets/sprites/' + SHEETS[n].file + '?v=' + C.surum;
+          const end = () => {
             if (img.naturalWidth) out[n] = img;
             done++;
             onProgress?.(done / names.length);
             res();
           };
-          img.src = './assets/sprites/' + SHEETS[n].file + '?v=' + C.surum;
+          img.onload = end;
+          // Test sunucusu (raw.githack) görselleri başka kökenden verir: CORS ile istenmezse tuval kirlenir ve sahne açılmaz.
+          img.onerror = () => {
+            if (img.crossOrigin) {
+              img.crossOrigin = null;
+              img.src = url;
+            } else end();
+          };
+          img.crossOrigin = 'anonymous';
+          img.src = url;
         }),
     ),
   );
